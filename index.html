@@ -27,6 +27,21 @@
   </style>
 </head>
 <body>
-  <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSeKJV90mJgJbo_gq8H9_odIwyJ9yUUgMToHYYqWkmegu2V49Q/viewform?embedded=true" tittle="點名" loading="lazy">載入中…</iframe>
+  <iframe id="formFrame" title="點名">載入中…</iframe>
+
+  <script>
+    // 加上時間戳記 (?t=...) 強制瀏覽器繞過快取，讀最新的 url.txt
+    fetch('url.txt?t=' + Date.now(), { cache: 'no-store' })
+      .then(response => response.text())
+      .then(url => {
+        const cleanUrl = url.trim();
+        if (cleanUrl) {
+          document.getElementById('formFrame').src = cleanUrl;
+        }
+      })
+      .catch(error => {
+        console.error('無法讀取表單網址:', error);
+      });
+  </script>
 </body>
 </html>
